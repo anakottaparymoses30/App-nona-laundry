@@ -1,0 +1,6 @@
+{
+  "name": "Nona Laundry",
+  "description": "Platform IoT dan POS laundry terpadu dengan Dompet Saldo, Poin Loyalitas, audit log mesin vs kasir, nota kiloan pemicu mesin, timbang kurir QRIS, dan self-service scan QR.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

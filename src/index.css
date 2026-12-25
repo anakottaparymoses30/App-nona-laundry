@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-slip-target,
+  .print-slip-target * {
+    visibility: visible !important;
+  }
+
+  .print-slip-target {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes ks-circle-draw {
+  0% {
+    stroke-dashoffset: 252;
+    transform: scale(0.86);
+    opacity: 0.25;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ks-check-draw {
+  0% {
+    stroke-dashoffset: 72;
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ks-ripple-out {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes ks-particle-pop {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes ks-fade-up {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ks-progress-countdown {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.animate-ks-circle {
+  stroke-dasharray: 252;
+  stroke-dashoffset: 252;
+  transform-origin: center;
+  animation: ks-circle-draw 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ks-check {
+  stroke-dasharray: 72;
+  stroke-dashoffset: 72;
+  animation: ks-check-draw 420ms cubic-bezier(0.16, 1, 0.3, 1) 280ms forwards;
+}
+
+.animate-ks-ripple {
+  animation: ks-ripple-out 1350ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-ks-ripple-delayed {
+  animation: ks-ripple-out 1350ms cubic-bezier(0.16, 1, 0.3, 1) 420ms infinite;
+}
+
+.animate-ks-particle {
+  animation: ks-particle-pop 950ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
+  opacity: 0;
+}
+
+.animate-ks-fade-up {
+  animation: ks-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.animate-ks-progress {
+  transform-origin: left center;
+  animation: ks-progress-countdown 2800ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ks-circle,
+  .animate-ks-check,
+  .animate-ks-ripple,
+  .animate-ks-ripple-delayed,
+  .animate-ks-particle,
+  .animate-ks-fade-up,
+  .animate-ks-progress {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
+
